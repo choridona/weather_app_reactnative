@@ -18,6 +18,42 @@ npx create-expo-app@latest WeatherApp --template blank-typescript
 cd WeatherApp
 ```
 
+### WSL環境の場合
+
+WSL（Windows Subsystem for Linux）を使用する場合は、以下の点に注意してください：
+
+**推奨設定**:
+- WSL2を使用する（WSL1より性能が良い）
+- プロジェクトはWSLファイルシステム内（`/home/ユーザー名/`）に作成する
+  - Windowsドライブ（`/mnt/c/`）はファイルI/Oが遅いため非推奨
+
+**Node.jsのインストール**（WSL内で実行）:
+```bash
+# nvmをインストール
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+source ~/.bashrc
+
+# Node.js v20をインストール
+nvm install 20
+```
+
+**開発サーバーの起動**:
+```bash
+# トンネルモードで起動（実機テスト用）
+npx expo start --tunnel
+
+# Webブラウザで確認する場合
+npm run web
+```
+
+**制限事項**:
+| 機能 | WSLでの利用可否 |
+|------|----------------|
+| iOS シミュレータ | 不可（macOS専用） |
+| Android エミュレータ | Windows側との連携が必要 |
+| Expo Go（実機） | `--tunnel`オプションで利用可能 |
+| Web ブラウザ | 利用可能 |
+
 ## 1.2 生成されるファイルの説明
 
 ### package.json

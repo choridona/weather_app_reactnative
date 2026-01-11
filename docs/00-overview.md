@@ -101,4 +101,21 @@ MVVM は以下の3つの層で構成されます：
 - VS Code などのエディタ
 - Expo Go アプリ（スマートフォン用、任意）
 
+## 対応環境
+
+このハンズオンは以下の環境で実行できます：
+
+| 環境 | 対応状況 | 備考 |
+|------|----------|------|
+| macOS | 対応 | iOS/Android/Web すべて利用可能 |
+| Windows（WSL2） | 対応 | Web と実機テスト（tunnel経由）を推奨 |
+| Windows（PowerShell） | 対応 | Android/Web が利用可能 |
+| Linux | 対応 | Android/Web が利用可能 |
+
+**WSL環境での注意点**:
+- WSL2の使用を推奨
+- プロジェクトはWSLファイルシステム内に配置
+- 実機テストは `npx expo start --tunnel` で起動
+- 詳細は [Step 1: プロジェクトのセットアップ](./01-setup.md) を参照
+
 次のステップ: [Step 1: プロジェクトのセットアップ](./01-setup.md)
