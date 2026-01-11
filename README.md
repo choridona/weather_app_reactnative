@@ -70,6 +70,30 @@ node -v
 npm -v
 ```
 
+### 方法4: WSL（Windows Subsystem for Linux）
+
+WSL環境では、Linux向けのインストール方法を使用します。
+
+```bash
+# Ubuntu/Debian系の場合（apt + nvm推奨）
+# nvm をインストール
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# シェルを再読み込み
+source ~/.bashrc
+
+# Node.js v20 をインストール
+nvm install 20
+
+# インストール確認
+node -v
+npm -v
+```
+
+**WSL環境での注意点**:
+- WSL2の使用を推奨（WSL1より性能が良い）
+- プロジェクトはWSLファイルシステム内（`/home/ユーザー名/`）に配置することを推奨（Windowsドライブ `/mnt/c/` は遅い）
+
 ## セットアップ
 
 ```bash
@@ -107,6 +131,46 @@ npm run android
 # Web
 npm run web
 ```
+
+### WSL環境での起動
+
+WSL環境では、ネットワークの制約によりデフォルトの接続方法が動作しない場合があります。
+
+```bash
+# トンネルモードで起動（推奨）
+npx expo start --tunnel
+
+# または、Webブラウザで確認
+npm run web
+```
+
+**WSL固有の注意点**:
+
+| 項目 | 説明 |
+|------|------|
+| iOS シミュレータ | WSLでは使用不可（macOS専用） |
+| Android エミュレータ | Windows側のAndroid Studioと連携が必要（下記参照） |
+| Expo Go（実機） | `--tunnel` オプションで接続可能 |
+| Web ブラウザ | そのまま動作 |
+
+**Android エミュレータとの連携**（WSL2の場合）:
+
+1. Windows側にAndroid Studioをインストール
+2. エミュレータを起動
+3. WSL側で以下を実行：
+
+```bash
+# Windows側のadb.exeへのパスを設定（例）
+export ADB_SERVER_SOCKET=tcp:host.docker.internal:5037
+
+# または、Windows側でadbサーバーを起動し、WSL側からlocalhostで接続
+# 詳細: https://developer.android.com/studio/command-line/adb
+```
+
+**トンネルモードについて**:
+- `--tunnel` オプションは、Expoのクラウドサーバー経由で接続します
+- 初回実行時に `@expo/ngrok` のインストールを求められる場合があります
+- 社内ネットワークなどでも実機テストが可能になります
 
 ## テスト
 
